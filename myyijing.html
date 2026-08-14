@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人月度運勢與避坑指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8fafc;
+        }
+        .form-section {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="text-slate-900 pb-12">
+
+    <header class="bg-slate-900 text-white p-6 shadow-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wide">月度運勢與注意事項指南</h1>
+            <span class="text-xs bg-slate-800 border border-slate-700 px-3 py-1 rounded text-slate-300">專業分析版</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-6">
+
+        <form id="forecast-form" onsubmit="event.preventDefault(); submitAnalysis();" class="space-y-6">
+
+            <!-- 個人基本資料 -->
+            <div class="form-section shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200">一、個人基本資料</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">姓名 / 稱呼 *</label>
+                        <input type="text" id="user-name" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800 focus:outline-none" placeholder="例如：陳大文">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">性別 *</label>
+                        <select id="user-gender" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800 focus:outline-none">
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">出生日期 (西曆) *</label>
+                        <input type="date" id="user-dob" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">出生時間 (選填)</label>
+                        <input type="time" id="user-time" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分析目標 -->
+            <div class="form-section shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200">二、預測目標時段與關注焦點</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">預測年份 *</label>
+                        <select id="target-year" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800 focus:outline-none">
+                            <option value="2026">2026年</option>
+                            <option value="2027">2027年</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">預測月份 *</label>
+                        <select id="target-month" required class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800 focus:outline-none">
+                            <option value="1">1月</option>
+                            <option value="2">2月</option>
+                            <option value="3">3月</option>
+                            <option value="4">4月</option>
+                            <option value="5">5月</option>
+                            <option value="6">6月</option>
+                            <option value="7">7月</option>
+                            <option value="8">8月</option>
+                            <option value="9">9月</option>
+                            <option value="10">10月</option>
+                            <option value="11">11月</option>
+                            <option value="12">12月</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">本月特別關注事項 (選填)</label>
+                    <textarea id="focus-area" rows="2" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-800 focus:outline-none" placeholder="例如：本月打算轉職/有投資計劃/身體微恙..."></textarea>
+                </div>
+            </div>
+
+            <!-- 相片資料上載 -->
+            <div class="form-section shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-2 pb-2 border-b border-slate-200">三、相片資料上載 (建議提供以提高精準度)</h2>
+                <p class="text-sm text-slate-500 mb-4">請確保相片清晰、光線充足，無遮擋。</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- 面相 -->
+                    <div class="border border-dashed border-slate-300 rounded-lg p-4 text-center">
+                        <label class="block font-semibold text-sm mb-2 text-slate-700">1. 正面面相相片</label>
+                        <input type="file" id="photo-face" accept="image/*" onchange="handleImageUpload(event, 'preview-face', 'data-face')" class="hidden">
+                        <button type="button" onclick="document.getElementById('photo-face').click()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 py-2 rounded border border-slate-300 text-sm mb-2">
+                            選擇檔案
+                        </button>
+                        <div id="preview-face" class="text-xs text-slate-500 min-h-[60px] flex items-center justify-center border border-slate-100 rounded">未上載相片</div>
+                    </div>
+
+                    <!-- 左手掌紋 -->
+                    <div class="border border-dashed border-slate-300 rounded-lg p-4 text-center">
+                        <label class="block font-semibold text-sm mb-2 text-slate-700">2. 左手掌紋相片</label>
+                        <input type="file" id="photo-left-palm" accept="image/*" onchange="handleImageUpload(event, 'preview-left', 'data-left')" class="hidden">
+                        <button type="button" onclick="document.getElementById('photo-left-palm').click()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 py-2 rounded border border-slate-300 text-sm mb-2">
+                            選擇檔案
+                        </button>
+                        <div id="preview-left" class="text-xs text-slate-500 min-h-[60px] flex items-center justify-center border border-slate-100 rounded">未上載相片</div>
+                    </div>
+
+                    <!-- 右手掌紋 -->
+                    <div class="border border-dashed border-slate-300 rounded-lg p-4 text-center">
+                        <label class="block font-semibold text-sm mb-2 text-slate-700">3. 右手掌紋相片</label>
+                        <input type="file" id="photo-right-palm" accept="image/*" onchange="handleImageUpload(event, 'preview-right', 'data-right')" class="hidden">
+                        <button type="button" onclick="document.getElementById('photo-right-palm').click()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 py-2 rounded border border-slate-300 text-sm mb-2">
+                            選擇檔案
+                        </button>
+                        <div id="preview-right" class="text-xs text-slate-500 min-h-[60px] flex items-center justify-center border border-slate-100 rounded">未上載相片</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提交按鈕 -->
+            <button type="submit" id="btn-submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-lg shadow-lg transition-colors">
+                生成月度注意事項報告
+            </button>
+        </form>
+
+        <!-- 載入中狀態 -->
+        <div id="status-loading" class="hidden text-center py-12">
+            <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-slate-800 border-t-transparent mb-4"></div>
+            <p class="text-lg font-bold text-slate-800">正在進行多維度分析與運勢推算，請稍候...</p>
+        </div>
+
+        <!-- 錯誤提示 -->
+        <div id="status-error" class="hidden bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl mt-6 text-sm"></div>
+
+        <!-- 報告結果 -->
+        <section id="result-section" class="hidden bg-white p-6 md:p-8 rounded-xl shadow-md border border-slate-200 mt-6 space-y-6">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-4">
+                <h2 class="text-2xl font-bold text-slate-900" id="result-title">月度運勢與注意事項報告</h2>
+                <button onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-4 py-2 rounded text-sm">
+                    列印 / 儲存 PDF
+                </button>
+            </div>
+
+            <div id="result-content" class="text-slate-800 leading-relaxed space-y-4 text-base"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const apiKey = "";
+        const imageStore = {
+            face: null,
+            left: null,
+            right: null
+        };
+
+        // 設定默認預測月份為下個月
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            let month = now.getMonth() + 2; // Next month
+            let year = now.getFullYear();
+            if (month > 12) {
+                month = 1;
+                year += 1;
+            }
+            document.getElementById('target-year').value = year.toString();
+            document.getElementById('target-month').value = month.toString();
+        });
+
+        function handleImageUpload(event, previewId, storeKey) {
+            const file = event.target.files[0];
+            const previewEl = document.getElementById(previewId);
+            
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result.split(',')[1];
+                if (storeKey === 'data-face') imageStore.face = base64;
+                if (storeKey === 'data-left') imageStore.left = base64;
+                if (storeKey === 'data-right') imageStore.right = base64;
+
+                previewEl.innerHTML = `<img src="${e.target.result}" class="max-h-24 rounded mx-auto border" />`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function fetchWithBackoff(url, options, maxRetries = 5) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return await res.json();
+                } catch (e) {
+                    if (i === maxRetries - 1) throw e;
+                }
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+            }
+            throw new Error("網絡請求失敗，請稍後再試。");
+        }
+
+        async function submitAnalysis() {
+            const name = document.getElementById('user-name').value.trim();
+            const gender = document.getElementById('user-gender').value;
+            const dob = document.getElementById('user-dob').value;
+            const time = document.getElementById('user-time').value || "不詳";
+            const targetYear = document.getElementById('target-year').value;
+            const targetMonth = document.getElementById('target-month').value;
+            const focus = document.getElementById('focus-area').value.trim();
+
+            const loadingEl = document.getElementById('status-loading');
+            const errorEl = document.getElementById('status-error');
+            const resultEl = document.getElementById('result-section');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            errorEl.classList.add('hidden');
+            resultEl.classList.add('hidden');
+            loadingEl.classList.remove('hidden');
+            btnSubmit.disabled = true;
+
+            const promptText = `你是一位專業的運勢分析與避坑顧問。請根據以下用戶提供的個人資料、時間週期，以及上載的面相與手相圖片，進行客觀、詳細且精準的【${targetYear}年${targetMonth}月】運勢分析與注意事項指南。
+
+【用戶個人資料】
+- 姓名/稱呼：${name}
+- 性別：${gender}
+- 出生日期：${dob}
+- 出生時間：${time}
+- 目標預測月份：${targetYear}年${targetMonth}月
+- 個人特別關注事項：${focus || "無特別註明"}
+
+【分析與輸出要求】
+1. 語氣：專業、嚴謹、直截了當，注重實用性與風險防範（避坑）。
+2. 不要使用任何表情符號（Emoji）。
+3. 輸出結構必須清晰，包含以下四大章節：
+   一、當月整體運勢總結（條理分析該月份的整體氣場與起伏）
+   二、相學與氣色觀測分析（綜合提供的面相、左手、右手圖像進行特徵與氣色評估，若無照片則根據生辰進行推演說明）
+   三、四項重點範疇注意事項
+      - 事業與學業（機會與陷阱）
+      - 財運與投資（財務風險避坑）
+      - 健康與情緒（生理與心理注意點）
+      - 人際與感情（社交與家庭溝通）
+   四、當月三大核心行動建議與避坑指南（簡潔條列）`;
+
+            const contentsParts = [{ text: promptText }];
+
+            if (imageStore.face) {
+                contentsParts.push({
+                    inlineData: { mimeType: "image/png", data: imageStore.face }
+                });
+            }
+            if (imageStore.left) {
+                contentsParts.push({
+                    inlineData: { mimeType: "image/png", data: imageStore.left }
+                });
+            }
+            if (imageStore.right) {
+                contentsParts.push({
+                    inlineData: { mimeType: "image/png", data: imageStore.right }
+                });
+            }
+
+            const payload = {
+                contents: [{ role: "user", parts: contentsParts }],
+                systemInstruction: {
+                    parts: [{ text: "你是一位精通易經、紫微、面相與手相學的專業顧問。回答請使用繁體中文，內容精簡到位，強調風險提示與實用建議，全篇絕對不要包含任何 Emoji 符號。" }]
+                }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            try {
+                const data = await fetchWithBackoff(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "未能生成分析報告。";
+
+                document.getElementById('result-title').innerText = `${name} - ${targetYear}年${targetMonth}月運勢與避坑指南`;
+                document.getElementById('result-content').innerHTML = marked.parse(reply);
+                resultEl.classList.remove('hidden');
+
+            } catch (err) {
+                errorEl.innerText = "分析過程中發生錯誤：" + err.message;
+                errorEl.classList.remove('hidden');
+            } finally {
+                loadingEl.classList.add('hidden');
+                btnSubmit.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
